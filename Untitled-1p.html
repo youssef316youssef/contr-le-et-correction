@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contrôle SVT – 3ème année collège (Digestion) – Énoncé + Correction</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#121a33;
+      --muted:#9aa7c7;
+      --text:#e9eeff;
+      --line:rgba(255,255,255,.12);
+      --accent:#6ea8fe;
+      --ok:#38d39f;
+      --warn:#ffd166;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 800px at 20% 10%, rgba(110,168,254,.25), transparent 55%),
+                  radial-gradient(900px 700px at 80% 20%, rgba(56,211,159,.18), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.45;
+      padding:28px 14px;
+    }
+    .container{max-width:1000px;margin:0 auto}
+    header{
+      display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+    .title{
+      padding:18px 18px;
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      border-radius:16px;
+      flex:1;
+      min-width:280px;
+    }
+    h1{margin:0 0 6px;font-size:22px}
+    .meta{color:var(--muted);font-size:14px}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      background:rgba(110,168,254,.14);
+      border:1px solid rgba(110,168,254,.35);
+      padding:8px 12px;border-radius:999px;
+      color:var(--text);font-size:13px;
+      white-space:nowrap;
+      margin-top:10px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:16px;
+    }
+    @media (max-width: 920px){ .grid{grid-template-columns:1fr} }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:16px;
+    }
+    h2{margin:0 0 10px;font-size:18px}
+    h3{margin:14px 0 8px;font-size:16px}
+    .q{
+      border-top:1px dashed rgba(255,255,255,.14);
+      padding-top:10px;margin-top:10px;
+    }
+    .q:first-of-type{border-top:none;padding-top:0;margin-top:0}
+    .q strong{display:block;margin-bottom:6px}
+    .answer{
+      margin-top:8px;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid rgba(56,211,159,.35);
+      background:rgba(56,211,159,.10);
+    }
+    details{
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:14px;
+      overflow:hidden;
+      background:rgba(0,0,0,.12);
+    }
+    summary{
+      cursor:pointer;
+      padding:12px 14px;
+      user-select:none;
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      font-weight:600;
+      background:rgba(255,255,255,.05);
+    }
+    summary span{color:var(--muted);font-weight:500;font-size:13px}
+    details .content{padding:14px}
+    table{
+      width:100%;
+      border-collapse:collapse;
+      overflow:hidden;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.12);
+    }
+    th,td{
+      padding:10px 10px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      text-align:center;
+      font-size:14px;
+    }
+    th{color:var(--muted);font-weight:600;background:rgba(255,255,255,.04)}
+    .note{
+      color:var(--muted);
+      font-size:13px;
+      margin-top:10px;
+    }
+    .footer{
+      margin-top:18px;
+      color:var(--muted);
+      font-size:12px;
+      opacity:.95;
+    }
+    .badge{
+      display:inline-block;
+      padding:2px 8px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(255,255,255,.06);
+      margin-left:8px;
+      font-size:12px;
+      color:var(--muted);
+    }
+    canvas{max-width:100%}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title">
+        <h1>Contrôle surveillé de SVT – 3ème année collège</h1>
+        <div class="meta">
+          Thème : Digestion (salive, amidon → maltose) • Établissement : Collège Al Massira Al Khadra
+        </div>
+        <div class="pill">✅ Énoncé + ✅ Correction + 📊 Graphique Chart.js</div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- ÉNONCÉ -->
+      <section class="card">
+        <h2>Énoncé</h2>
+
+        <h3>Partie I : Connaissances (8 points)</h3>
+        <div class="q"><strong>1) Quel est l’indicateur de l’amidon ? (1 pt)</strong></div>
+        <div class="q"><strong>2) Cite les aliments organiques. (2 pts)</strong></div>
+        <div class="q"><strong>3) Cite tous les enzymes de la digestion. (2 pts)</strong></div>
+        <div class="q"><strong>4) Nomme deux organes où se déroule la digestion chimique. (2 pts)</strong></div>
+        <div class="q"><strong>5) Quelle est la fonction de la salive dans la digestion ? (1 pt)</strong></div>
+
+        <h3 style="margin-top:18px;">Partie II : Exploitation de données (12 points)</h3>
+        <p class="note">
+          Document : quantité d’amidon et de maltose (g/L) au cours du temps sous l’action de la salive.
+        </p>
+
+        <table aria-label="Tableau amidon et maltose">
+          <thead>
+            <tr>
+              <th>Temps</th>
+              <th>0 min</th>
+              <th>2 min</th>
+              <th>8 min</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Amidon (g/L)</th>
+              <td>3</td>
+              <td>2</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th>Maltose (g/L)</th>
+              <td>0</td>
+              <td>2</td>
+              <td>3</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="q"><strong>1) Indique la variable indépendante et la variable dépendante. (2 pts)</strong></div>
+        <div class="q"><strong>2) Transforme le tableau en un graphique approprié. (4 pts)</strong></div>
+        <div class="q"><strong>3) Nomme le graphique. (1 pt)</strong></div>
+        <div class="q"><strong>4) Décris le graphique. (2 pts)</strong></div>
+        <div class="q"><strong>5) Explique les résultats obtenus. (2 pts)</strong></div>
+        <div class="q"><strong>6) Donne l’équation de la réaction. (2 pts)</strong></div>
+        <div class="q"><strong>7) Parle de l’absorption intestinale. (Bonus / selon barème)</strong></div>
+
+        <p class="footer">
+          Source : contenu repris du PDF fourni (pages 1–2). <span class="badge">SVT</span>
+        </p>
+      </section>
+
+      <!-- CORRECTION + GRAPHIQUE -->
+      <aside class="card">
+        <h2>Graphique (Chart.js)</h2>
+        <canvas id="digestionChart" height="260"></canvas>
+        <p class="note">Graphique conseillé : courbes (variation de concentration en fonction du temps).</p>
+
+        <h2 style="margin-top:16px;">Correction</h2>
+
+        <details open>
+          <summary>Partie I — Connaissances <span>Réponses attendues</span></summary>
+          <div class="content">
+            <div class="q">
+              <strong>1) Indicateur de l’amidon</strong>
+              <div class="answer">L’eau iodée (Lugol) : elle devient bleu-noir en présence d’amidon.</div>
+            </div>
+
+            <div class="q">
+              <strong>2) Aliments (nutriments) organiques</strong>
+              <div class="answer">
+                Glucides, lipides et protides (protéines).<br/>
+                <span class="note">On peut aussi citer les vitamines comme substances organiques (selon cours).</span>
+              </div>
+            </div>
+
+            <div class="q">
+              <strong>3) Enzymes de la digestion (exemples corrects)</strong>
+              <div class="answer">
+                Amylase salivaire, pepsine (estomac), trypsine (intestin), lipase, maltase…<br/>
+                <span class="note">L’essentiel : citer plusieurs enzymes + montrer que chaque enzyme agit sur un type d’aliment.</span>
+              </div>
+            </div>
+
+            <div class="q">
+              <strong>4) Deux organes où se déroule la digestion chimique</strong>
+              <div class="answer">La bouche et l’estomac (on peut aussi citer l’intestin grêle).</div>
+            </div>
+
+            <div class="q">
+              <strong>5) Fonction de la salive</strong>
+              <div class="answer">
+                Elle commence la digestion de l’amidon grâce à l’amylase salivaire et facilite la déglutition (humecte les aliments).
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Partie II — Exploitation de données <span>Analyse du tableau + graphique</span></summary>
+          <div class="content">
+            <div class="q">
+              <strong>1) Variable indépendante / dépendante</strong>
+              <div class="answer">
+                Variable indépendante : le temps (min).<br/>
+                Variable dépendante : la concentration (g/L) d’amidon et de maltose.
+              </div>
+            </div>
+
+            <div class="q">
+              <strong>3) Nom du graphique</strong>
+              <div class="answer">
+                « Variation des concentrations d’amidon et de maltose en fonction du temps sous l’action de la salive ».
+              </div>
+            </div>
+
+            <div class="q">
+              <strong>4) Description</strong>
+              <div class="answer">
+                L’amidon diminue de 3 g/L (0 min) à 0 g/L (8 min).<br/>
+                Le maltose augmente de 0 g/L (0 min) à 3 g/L (8 min).
+              </div>
+            </div>
+
+            <div class="q">
+              <strong>5) Explication des résultats</strong>
+              <div class="answer">
+                La salive contient une enzyme (amylase) qui hydrolyse l’amidon : au cours du temps,
+                l’amidon est transformé en maltose. Donc amidon ↓ et maltose ↑.
+              </div>
+            </div>
+
+            <div class="q">
+              <strong>6) Équation de la réaction</strong>
+              <div class="answer">
+                Amidon + eau —(<em>amylase salivaire</em>)→ maltose (et parfois dextrines).<br/>
+                <span class="note">À ce niveau, la forme « amidon → maltose » avec enzyme suffit souvent.</span>
+              </div>
+            </div>
+
+            <div class="q">
+              <strong>7) Absorption intestinale</strong>
+              <div class="answer">
+                Elle se fait au niveau de l’intestin grêle grâce aux villosités intestinales.
+                Les nutriments (glucose, acides aminés…) passent dans le sang, et les lipides passent surtout dans la lymphe.
+              </div>
+            </div>
+          </div>
+        </details>
+
+      </aside>
+    </div>
+  </div>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    // Données du tableau (g/L) : temps (min) = 0, 2, 8
+    const labels = [0, 2, 8];
+
+    const data = {
+      labels,
+      datasets: [
+        {
+          label: "Amidon (g/L)",
+          data: [3, 2, 0],
+          tension: 0.35,
+          pointRadius: 4
+        },
+        {
+          label: "Maltose (g/L)",
+          data: [0, 2, 3],
+          tension: 0.35,
+          pointRadius: 4
+        }
+      ]
+    };
+
+    const config = {
+      type: "line",
+      data,
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: "top" },
+          title: {
+            display: true,
+            text: "Action de la salive : transformation de l’amidon en maltose"
+          },
+          tooltip: { mode: "index", intersect: false }
+        },
+        interaction: { mode: "nearest", axis: "x", intersect: false },
+        scales: {
+          x: {
+            title: { display: true, text: "Temps (minutes)" }
+          },
+          y: {
+            title: { display: true, text: "Concentration (g/L)" },
+            beginAtZero: true,
+            suggestedMax: 3
+          }
+        }
+      }
+    };
+
+    new Chart(document.getElementById("digestionChart"), config);
+  </script>
+</body>
+</html>

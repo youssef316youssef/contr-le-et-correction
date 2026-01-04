@@ -355,3 +355,353 @@
   </script>
 </body>
 </html>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contrôle SVT – 3ème année collège (Protides) – Énoncé + Correction</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#121a33;
+      --muted:#9aa7c7;
+      --text:#e9eeff;
+      --line:rgba(255,255,255,.12);
+      --accent:#6ea8fe;
+      --ok:#38d39f;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 800px at 20% 10%, rgba(110,168,254,.25), transparent 55%),
+                  radial-gradient(900px 700px at 80% 20%, rgba(56,211,159,.18), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.45;
+      padding:28px 14px;
+    }
+    .container{max-width:1000px;margin:0 auto}
+    header{
+      display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+    .title{
+      padding:18px 18px;
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      border-radius:16px;
+      flex:1;
+      min-width:280px;
+    }
+    h1{margin:0 0 6px;font-size:22px}
+    .meta{color:var(--muted);font-size:14px}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      background:rgba(110,168,254,.14);
+      border:1px solid rgba(110,168,254,.35);
+      padding:8px 12px;border-radius:999px;
+      color:var(--text);font-size:13px;
+      white-space:nowrap;
+      margin-top:10px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:16px;
+    }
+    @media (max-width: 920px){ .grid{grid-template-columns:1fr} }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:16px;
+    }
+    h2{margin:0 0 10px;font-size:18px}
+    h3{margin:14px 0 8px;font-size:16px}
+    .q{
+      border-top:1px dashed rgba(255,255,255,.14);
+      padding-top:10px;margin-top:10px;
+    }
+    .q:first-of-type{border-top:none;padding-top:0;margin-top:0}
+    .q strong{display:block;margin-bottom:6px}
+    .answer{
+      margin-top:8px;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid rgba(56,211,159,.35);
+      background:rgba(56,211,159,.10);
+    }
+    details{
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:14px;
+      overflow:hidden;
+      background:rgba(0,0,0,.12);
+    }
+    summary{
+      cursor:pointer;
+      padding:12px 14px;
+      user-select:none;
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      font-weight:600;
+      background:rgba(255,255,255,.05);
+    }
+    summary span{color:var(--muted);font-weight:500;font-size:13px}
+    details .content{padding:14px}
+    table{
+      width:100%;
+      border-collapse:collapse;
+      overflow:hidden;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.12);
+    }
+    th,td{
+      padding:10px 10px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      text-align:center;
+      font-size:14px;
+    }
+    th{color:var(--muted);font-weight:600;background:rgba(255,255,255,.04)}
+    .note{color:var(--muted);font-size:13px;margin-top:10px}
+    canvas{max-width:100%}
+    .badge{
+      display:inline-block;
+      padding:2px 8px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(255,255,255,.06);
+      margin-left:8px;
+      font-size:12px;
+      color:var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title">
+        <h1>Contrôle surveillé de SVT – 3ème année collège</h1>
+        <div class="meta">
+          Thème : Digestion des protides (suc gastrique) • Établissement : Collège Al Massira Al Khadra
+        </div>
+        <div class="pill">✅ Énoncé + ✅ Correction + 📊 Graphique Chart.js</div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- ÉNONCÉ -->
+      <section class="card">
+        <h2>Énoncé</h2>
+
+        <h3>Partie I : Connaissances (8 points)</h3>
+        <div class="q"><strong>1) Quel est l’indicateur de glucose ? (1 pt)</strong></div>
+        <div class="q"><strong>2) Cite deux aliments simples et deux aliments composés. (2 pts)</strong></div>
+        <div class="q"><strong>3) Cite les enzymes de la digestion au niveau de la bouche et de l’estomac. (2 pts)</strong></div>
+        <div class="q"><strong>4) Nomme les organes où se déroule la digestion chimique. (2 pts)</strong></div>
+        <div class="q"><strong>5) Quelle est la fonction du suc gastrique dans la digestion ? (1 pt)</strong></div>
+
+        <h3 style="margin-top:18px;">Partie II : Exploitation de données (12 points)</h3>
+        <p class="note">
+          Document : quantité de polypeptides produite à partir des protides sous l’action du suc gastrique au cours du temps.
+        </p>
+
+        <table aria-label="Tableau protide et polypeptide">
+          <thead>
+            <tr>
+              <th>Temps</th>
+              <th>0 min</th>
+              <th>2 min</th>
+              <th>8 min</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Protide (g/L)</th>
+              <td>3</td>
+              <td>2</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th>Polypeptide (g/L)</th>
+              <td>0</td>
+              <td>2</td>
+              <td>3</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="q"><strong>1) Indique la variable indépendante et la variable dépendante. (2 pts)</strong></div>
+        <div class="q"><strong>2) Transforme le tableau en un graphique approprié. (4 pts)</strong></div>
+        <div class="q"><strong>3) Nomme le graphique. (1 pt)</strong></div>
+        <div class="q"><strong>4) Décris le graphique. (2 pts)</strong></div>
+        <div class="q"><strong>5) Explique les résultats obtenus. (2 pts)</strong></div>
+        <div class="q"><strong>6) Donne l’équation de la réaction. (2 pts)</strong></div>
+        <div class="q"><strong>7) Parle de l’absorption intestinale. (selon barème)</strong></div>
+
+        <p class="note">
+          Source : contrôle “model2” (pages 1–2). <span class="badge">SVT</span>
+        </p>
+      </section>
+
+      <!-- GRAPHIQUE + CORRECTION -->
+      <aside class="card">
+        <h2>Graphique (Chart.js)</h2>
+        <canvas id="protideChart" height="260"></canvas>
+        <p class="note">Graphique conseillé : courbes (concentration en fonction du temps).</p>
+
+        <h2 style="margin-top:16px;">Correction</h2>
+
+        <details open>
+          <summary>Partie I — Connaissances <span>Réponses attendues</span></summary>
+          <div class="content">
+            <div class="q">
+              <strong>1) Indicateur de glucose</strong>
+              <div class="answer">
+                Liqueur de Fehling (chauffée) : précipité rouge brique si glucose présent.<br/>
+                <span class="note">Ou réactif de Benedict (même principe).</span>
+              </div>
+            </div>
+
+            <div class="q">
+              <strong>2) Deux aliments simples / deux aliments composés</strong>
+              <div class="answer">
+                <u>Aliments simples</u> : sucre (glucose), huile (lipide) / sel minéral / eau… (exemples).<br/>
+                <u>Aliments composés</u> : pain, lait, œuf, viande… (contiennent plusieurs types de nutriments).
+              </div>
+            </div>
+
+            <div class="q">
+              <strong>3) Enzymes : bouche et estomac</strong>
+              <div class="answer">
+                Bouche : amylase salivaire.<br/>
+                Estomac : pepsine (enzyme du suc gastrique).<br/>
+                <span class="note">On accepte aussi “protéase gastrique” si le cours utilise ce terme.</span>
+              </div>
+            </div>
+
+            <div class="q">
+              <strong>4) Organes de digestion chimique</strong>
+              <div class="answer">
+                Bouche, estomac et intestin grêle (au moins deux suffisent selon la question).
+              </div>
+            </div>
+
+            <div class="q">
+              <strong>5) Fonction du suc gastrique</strong>
+              <div class="answer">
+                Il commence la digestion des protides (protéines) dans l’estomac grâce à la pepsine
+                (milieu acide), en les transformant en polypeptides/peptides.
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Partie II — Exploitation de données <span>Tableau → interprétation</span></summary>
+          <div class="content">
+            <div class="q">
+              <strong>1) Variables</strong>
+              <div class="answer">
+                Variable indépendante : le temps (min).<br/>
+                Variable dépendante : la concentration (g/L) de protides et de polypeptides.
+              </div>
+            </div>
+
+            <div class="q">
+              <strong>3) Nom du graphique</strong>
+              <div class="answer">
+                « Variation des concentrations de protides et de polypeptides en fonction du temps sous l’action du suc gastrique ».
+              </div>
+            </div>
+
+            <div class="q">
+              <strong>4) Description</strong>
+              <div class="answer">
+                Les protides diminuent de 3 g/L (0 min) à 0 g/L (8 min).<br/>
+                Les polypeptides augmentent de 0 g/L (0 min) à 3 g/L (8 min).
+              </div>
+            </div>
+
+            <div class="q">
+              <strong>5) Explication des résultats</strong>
+              <div class="answer">
+                Le suc gastrique contient une enzyme (pepsine) qui hydrolyse les protides : au cours du temps,
+                les protides sont transformés en polypeptides. Donc protides ↓ et polypeptides ↑.
+              </div>
+            </div>
+
+            <div class="q">
+              <strong>6) Équation de la réaction</strong>
+              <div class="answer">
+                Protides + eau —(<em>pepsine</em>, suc gastrique)→ polypeptides (peptides).<br/>
+                <span class="note">Au collège, la forme “protides → polypeptides” avec enzyme suffit souvent.</span>
+              </div>
+            </div>
+
+            <div class="q">
+              <strong>7) Absorption intestinale</strong>
+              <div class="answer">
+                Elle se fait dans l’intestin grêle grâce aux villosités intestinales.  
+                Les nutriments passent dans le sang (glucose, acides aminés) et les lipides surtout dans la lymphe.
+              </div>
+            </div>
+          </div>
+        </details>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    // Données du tableau : temps (min) = 0, 2, 8
+    const labels = [0, 2, 8];
+
+    const data = {
+      labels,
+      datasets: [
+        {
+          label: "Protides (g/L)",
+          data: [3, 2, 0],
+          tension: 0.35,
+          pointRadius: 4
+        },
+        {
+          label: "Polypeptides (g/L)",
+          data: [0, 2, 3],
+          tension: 0.35,
+          pointRadius: 4
+        }
+      ]
+    };
+
+    const config = {
+      type: "line",
+      data,
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: "top" },
+          title: {
+            display: true,
+            text: "Action du suc gastrique : transformation des protides en polypeptides"
+          },
+          tooltip: { mode: "index", intersect: false }
+        },
+        interaction: { mode: "nearest", axis: "x", intersect: false },
+        scales: {
+          x: { title: { display: true, text: "Temps (minutes)" } },
+          y: {
+            title: { display: true, text: "Concentration (g/L)" },
+            beginAtZero: true,
+            suggestedMax: 3
+          }
+        }
+      }
+    };
+
+    new Chart(document.getElementById("protideChart"), config);
+  </script>
+</body>
+</html>
